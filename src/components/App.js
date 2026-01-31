@@ -11,7 +11,7 @@ const App = () => {
     }
     const handleDecrement = () => {
         // setCount(prev => ((prev - 1) === -1) ? (prev = 3) : Math.abs(prev - 1))
-        setCount(prev => prev - 1 < 0 ? data.length - 1 : prev -1)
+        setCount(prev => prev - 1 < 0 ? data.length - 1 : prev - 1)
     }
     const handleRandom = () => {
         const randomNumber = Math.floor(Math.random() * 4)
@@ -25,21 +25,21 @@ const App = () => {
     console.log(FilterObeject)
     return (
         <div className='container'>
-            <h1 id="review-heading">Our Reviews</h1>
             <div className="review">
+                <h1 id="review-heading">Our Reviews</h1>
                 <div key={FilterObeject.id}>
                     <h3 className='author'>{FilterObeject.name}</h3>
                     <h4 className='job'>{FilterObeject.job}</h4>
                     <img className='person-img' src={FilterObeject.image} />
                     <p className='info'>{FilterObeject.text}</p>
                 </div>
+                <button className='prev-btn'
+                    onClick={handleDecrement}>Back</button>
+                <button className='next-btn'
+                    onClick={handleIncrement}>Next</button>
+                <button className='random-btn'
+                    onClick={handleRandom}>surprise me</button>
             </div>
-            <button className='prev-btn'
-                onClick={handleDecrement}>Back</button>
-            <button className='next-btn'
-                onClick={handleIncrement}>Next</button>
-            <button className='random-btm'
-                onClick={handleRandom}>surprise me</button>
         </div>
     )
 }
